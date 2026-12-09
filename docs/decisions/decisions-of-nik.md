@@ -17,4 +17,4 @@
 | 9 December 2026 | D21, direction: the default direction (A), with the main menu as a side bar that stays in view while the page is scrolled. Direction B is not chosen |
 | 9 December 2026 | D18: a printed book has three years, each in its own field: the year the work was first published, the year the edition was first published, and the year the copy was published (its printing). The single year of the current catalogue is divided between them at the migration |
 
-Open on 9 December 2026: D22 (online libraries), the 41 rows of the design-practice checklist, and where the three years of D18 are kept in calibre.
+Open on 9 December 2026: D22 (online libraries), rows 7, 8, 10, 24, 29, 37 and 39 of the design-practice checklist (the other answers are in `checklist-answers.md`), and where the three years of D18 are kept in calibre.
