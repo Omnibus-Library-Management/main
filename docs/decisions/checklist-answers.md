@@ -55,3 +55,4 @@ Given on 9 December 2026. The rows and the recommendations are in the plan, unde
 | A renamed audiobook folder | It is recognised by its MusicBrainz id or its audio fingerprint, and it is not marked as gone |
 | What cannot be undone | The first import, an accession run and some fields cannot be undone. The page says so before the person starts |
 | An empty fact at the first import | It gets no reason |
+| Row 8, the search log, retention and start | A logged search is kept 12 months. Logging starts in release 1, and the Searches screen comes in release 5 |
