@@ -45,4 +45,8 @@ Given on 9 December 2026. The rows and the recommendations are in the plan, unde
 | Row 15, the piles "To catalogue" and "To shelve" | Shared task queues, visible to the library management and administrator roles and to no other account |
 | Row 38, undo after a later change | The later value is kept and listed. The undo is a new batch of reverse changes through the outbox |
 | Row 12, what is contentious | The list in the design of row 12 is agreed |
-| Row 21, what an entry of the accession register is | Open: Nik asked for an explanation |
+| Row 21, what an entry of the accession register is | One entry for one item. An entry is linked to an accession lot, and the lot groups the items that came in together |
+| Row 21, prices | The price of a lot is the price recorded for the lot. When none is recorded there, it is the sum of the prices of its items |
+| Row 21, ebooks and audiobooks | They get entries. An entry has the recommended retail price by default. The price paid is blank unless the accessioner fills it in. Their lot is the date and time at which they were accessioned |
+| Row 21, who makes entries | The Library makes them for printed books, ebooks and audiobooks |
+| Row 21, existing holdings | One opening lot for each known purchase, and one lot "held before the register began" for the rest |
