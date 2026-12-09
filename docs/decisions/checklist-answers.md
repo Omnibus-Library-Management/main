@@ -6,9 +6,10 @@ Given on 9 December 2026. The rows and the recommendations are in the plan, unde
 | --- | --- | --- |
 | 1 to 5 | Accepted | |
 | 6 | Accepted | A separate full-text search for ebooks is wanted |
-| 7, 8 | Waiting | Nik asked for an explanation |
+| 7 | Accepted | To be implemented |
+| 8 | Accepted | The screen is available to system administrators alone |
 | 9 | Accepted | |
-| 10 | Waiting | Nik asked for an explanation and a prototype |
+| 10 | Accepted | Prototype wanted |
 | 11 | Accepted | |
 | 12 | Accepted | Merges are proposed by a matching algorithm, and a person can also select several works and choose Merge |
 | 13 | Accepted in part, as recommended | Scope notes, dated history and a comments field are prototyped |
@@ -20,14 +21,14 @@ Given on 9 December 2026. The rows and the recommendations are in the plan, unde
 | 19, 20, 21 | Accepted | To be in the prototype |
 | 22 | Accepted | A case has any number of shelves. Shelves are reordered in a case, and books are moved along a shelf, between shelves and between cases by dragging |
 | 23 | Accepted | A way to give the incoming content to a Claude session for classification, and then to take it into the accessioned collection |
-| 24 | Waiting | Nik asked for an explanation |
+| 24 | Accepted in part, as recommended | One subject list and owner-only attributes are accepted. Ranking less important ebooks lower is kept out of the design for now |
 | 25 | Accepted | Where a book is drawn as an object, its cover image is used when there is one |
 | 26 to 28 | Accepted | |
-| 29 | Waiting | Nik asked for an explanation |
+| 29 | Accepted in part, as recommended | A person chooses one, two or three steps of links, and one step is the default |
 | 30 to 34 | Accepted | |
 | 35 | Accepted as recommended | Prototype wanted, with the list of kinds of problem that are logged |
 | 36 | Accepted | |
-| 37 | Waiting | Nik asked for an explanation |
+| 37 | Accepted | |
 | 38 | Accepted | The undo is complete, and no manual step is needed after it is started |
-| 39 | Waiting | Nik asked for an explanation |
+| 39 | Accepted | |
 | 40, 41 | Accepted | |
