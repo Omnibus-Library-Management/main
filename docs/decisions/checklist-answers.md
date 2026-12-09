@@ -56,3 +56,8 @@ Given on 9 December 2026. The rows and the recommendations are in the plan, unde
 | What cannot be undone | The first import, an accession run and some fields cannot be undone. The page says so before the person starts |
 | An empty fact at the first import | It gets no reason |
 | Row 8, the search log, retention and start | A logged search is kept 12 months. Logging starts in release 1, and the Searches screen comes in release 5 |
+| A recorded check as a kind of acceptance criterion | Accepted. A criterion that is an act on the owner's own systems, which no pipeline test can do, is a recorded check with a name, its steps, the expected result and the evidence |
+| Work packages built at the same time | Agreed. Within a release, packages that the plan marks as independent may be built at the same time. The gate between releases stays |
+| The public repository | Nothing that identifies the household or exposes its systems or its catalogue is written in it. That covers counts from the real catalogue, host names, paths, ports and installed versions |
+| The shortest PIN | 4 characters |
+| Who decides a safety stop | The administrator |

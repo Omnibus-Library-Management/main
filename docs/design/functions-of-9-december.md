@@ -1,6 +1,6 @@
 # The Library: design of the checklist rows answered on 9 December 2026
 
-Version 2, after the independent review (`REVIEW-p6.md`), the language review (`LANGUAGE-REVIEW-p6.md`) and Nik's answers to the review questions (`checklist-answers.md`). It is the input for the architecture and the backlog.
+Version 2, after the independent review, the language review and Nik's answers to the review questions (`checklist-answers.md`). It is the input for the architecture and the backlog.
 
 For each row this document gives the screens, the data, the rules, the states, the release, and the requirements and stories. Requirement numbers are those of `requirements.txt`. A new requirement or story is listed without a number. Sample versions, counts in square brackets and passages of text on the screens are made up.
 
@@ -35,7 +35,7 @@ No screen makes an entry from inside a plain field. A field that takes a person,
 
 | Source of a match | How it is compared | Example |
 |---|---|---|
-| The name that is used | After normalising: lower case, accents removed, punctuation and extra spaces removed, "Surname, Forename" turned round, "&" read as "and", a leading article moved | "Feist, Raymond E." finds Raymond E. Feist |
+| The name that is used | After normalising: lower case, accents removed, punctuation and extra spaces removed, "Surname, Forename" turned round, "&" read as "and", a leading article moved | "Bulwer-Lytton, Edward" finds Edward Bulwer-Lytton |
 | Other names recorded for the entry | The same normalising | "Sorcery" finds Magic |
 | Close spellings | Edit distance of 2 or less for names of 5 letters or more, edit distance of 1 for names of 3 or 4 letters, or 85% of the words shared | "Raymond Fiest" |
 | Other scripts | The other names of the entry, and a transliteration of the typed text to Latin letters | "Булгаков" finds Mikhail Bulgakov |
@@ -87,7 +87,7 @@ Keyboard: the field is a combo box. Down and Up move through the list, Home and 
 | One close entry or more | The name goes to Review as "same person", "same subject" and so on. Until a person decides, the name is held as a **provisional entry** marked "not confirmed", and the edition is found under it |
 | None | The Library makes the entry and marks it **"made by sync"** (Nik's answer). It is counted on Gaps until a person has seen it or a batch rule covers it |
 
-This is the same for a single edit that arrives from calibre or Emby and for the first import. For the first import of about 23,000 ebooks the tier rules of Review apply to the close results (FR-REV-05). The import preview shows the counts: linked, made by sync, sent to Review.
+This is the same for a single edit that arrives from calibre or Emby and for the first import. For the first import of the ebooks the tier rules of Review apply to the close results (FR-REV-05). The import preview shows the counts: linked, made by sync, sent to Review.
 
 ### Data
 
@@ -160,8 +160,8 @@ Examples:
 {"i":"0003","k":"p","t":{"title":"RIENZI THE LAST OF THE ROMAN TRIBUNES LONDON","spine":"RIENZI LYTTON"},"img":["title","spine"],
  "c":[{"f":"work","q":"Rienzi","m":[{"k":"w:2210","l":"Rienzi","s":0.96}]},{"f":"person","q":"Lytton","m":[{"k":"p:771","l":"Edward Bulwer-Lytton","s":0.91}]}],
  "s":[[112,"Historical fiction"],[340,"Rome"]]}
-{"i":"0009","k":"a","f":[["01 - Chapter 1.mp3",48211004]],"g":{"album":"Silverthorn","artist":"[author]"},"img":["cover"],
- "c":[{"f":"work","q":"Silverthorn","m":[{"k":"w:8842","l":"Silverthorn","s":0.98}]}],"s":[[205,"Epic fantasy"]],"rrp":true}
+{"i":"0009","k":"a","f":[["01 - Chapter 1.mp3",48211004]],"g":{"album":"Kenelm Chillingly","artist":"[author]"},"img":["cover"],
+ "c":[{"f":"work","q":"Kenelm Chillingly","m":[{"k":"w:8842","l":"Kenelm Chillingly","s":0.98}]}],"s":[[205,"Epic fantasy"]],"rrp":true}
 ```
 
 ### The result file
@@ -402,7 +402,7 @@ With three works or more, the person first chooses the work that stays. The edit
 | Language of the original | The same | 0.05 |
 | Length | Pages against hours, within a wide band | 0.05 |
 
-The weights are a first proposal and are tuned on the 180 pairs that Nik has confirmed.
+The weights are a first proposal and are tuned on the pairs that Nik has confirmed.
 
 ### Thresholds
 
@@ -585,7 +585,7 @@ Screens: `Subjects.dc.html`, `Browse.dc.html`. A subject has a scope note, a dat
 
 ### Row 14. Typed mappings
 
-Screen: `Mappings.dc.html`. A mapping records how a term in one list relates to a term in another: exact, close, broader, narrower, related or none. The lists are the calibre tags, the audio tags, the subject list, and the genres, tags and collections of Emby through the plugin. A mapping is proposed with its evidence, and Nik approves or declines, one by one or in bulk for the exact ones. The trial on matched pairs applies the approved mappings to the 180 works held as ebook and audiobook and compares the subjects from both sides. A tag with no fitting subject leads to "Add a subject" (row 16). A mapping changes nothing in calibre or Emby. Release 4. At 390 pixels the table is read as stacked rows.
+Screen: `Mappings.dc.html`. A mapping records how a term in one list relates to a term in another: exact, close, broader, narrower, related or none. The lists are the calibre tags, the audio tags, the subject list, and the genres, tags and collections of Emby through the plugin. A mapping is proposed with its evidence, and Nik approves or declines, one by one or in bulk for the exact ones. The trial on matched pairs applies the approved mappings to the works held as ebook and audiobook and compares the subjects from both sides. A tag with no fitting subject leads to "Add a subject" (row 16). A mapping changes nothing in calibre or Emby. Release 4. At 390 pixels the table is read as stacked rows.
 
 ### Row 15. Personal and task labels: My Lists and the queues
 

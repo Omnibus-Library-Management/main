@@ -13,7 +13,7 @@ Counts: 24 findings repaired, 16 left open.
 | # | Severity | Finding | Change | Files |
 |---|---|---|---|---|
 | 1 | High | The search box in the header had no control to run a search, so the first click of this task led nowhere. Search results were reachable only through the count tiles on Home. | A "Search" link was added inside the header search form. It opens Search results (SearchB in direction B). | The 34 screens that have the header search box |
-| 2 | Low | The same series was held in different formats on different screens (Silverthorn as an ebook and audiobook on Series and To accession, as a printed book on Home, Work, Search, People and Shelves). | Series and To accession now agree with the other screens. | Series, Accession |
+| 2 | Low | The same series was held in different formats on different screens (Kenelm Chillingly as an ebook and audiobook on Series and To accession, as a printed book on Home, Work, Search, People and Shelves). | Series and To accession now agree with the other screens. | Series, Accession |
 
 ### (b) Say which formats of a work are held
 
@@ -110,7 +110,7 @@ Checked and found in order: one `h1` on each screen, heading levels without gaps
 
 ## 5. Verification
 
-Script: `/home/claude/tools/verify.py`. For each `.dc.html` it checks balanced tags before the script block, the `support.js` line, the script block and logic class, `data-props` as JSON, each `href="X.dc.html"` (markup and script) against the files, unique ids, `for`, `href="#id"` and `aria-*` references, one `h1`, one `main`, each placeholder against `renderVals`, and a caption in each table. For `canvas.json` it checks a file for each board, a board for each file, `order` against `boards`, and 80 pixels between boards on a page.
+Script: `tools/verify.py`. For each `.dc.html` it checks balanced tags before the script block, the `support.js` line, the script block and logic class, `data-props` as JSON, each `href="X.dc.html"` (markup and script) against the files, unique ids, `for`, `href="#id"` and `aria-*` references, one `h1`, one `main`, each placeholder against `renderVals`, and a caption in each table. For `canvas.json` it checks a file for each board, a board for each file, `order` against `boards`, and 80 pixels between boards on a page.
 
 Result: 42 files, 42 boards, 0 failures. Each logic class was also run under Node, and `renderVals()` returned without error in all 42. One screen has no inbound link (PhoneBook, item 9 above).
 
@@ -118,7 +118,7 @@ Result: 42 files, 42 boards, 0 failures. Each logic class was also run under Nod
 
 Date: 8 December 2026, after the visual pass. Scope: the 14 points from the product owner. Six screens were added, so there are now 48. No screen was removed or renamed. New markup is built from the treatments in `CHANGES-visual.md` through `tools/lib.py`. Colour was left as it is.
 
-The pass is made by scripts in `/home/claude/tools/p2/`. `build.sh s1_new_a s2_edits s3_b s6_tables s4_header s5_canvas` restores the state the visual designer left (`/home/claude/tools/orig2/`) and runs them in order. `shoot.py` opens a screen in the viewer, clicks controls and measures the content height.
+The pass is made by scripts in `tools/p2/`. `build.sh s1_new_a s2_edits s3_b s6_tables s4_header s5_canvas` restores the state the visual designer left (`tools/orig2/`) and runs them in order. `shoot.py` opens a screen in the viewer, clicks controls and measures the content height.
 
 ## 1. The 14 points
 
@@ -173,11 +173,11 @@ For the next visual pass:
 
 ## 4. Verification
 
-`/home/claude/tools/verify.py`: 48 files, 48 boards, 0 failures, and no screen without an inbound link. Each logic class ran under Node. In the viewer, 46 desktop screens rendered with no console errors and no horizontal overflow at 1440 px. The header was looked at with the page narrowed to 1024 and 390 px, on To Obtain, Series, Home, MainB and Search help. The viewer would not open Play at a narrower window, so those two widths were made by narrowing the page body.
+`tools/verify.py`: 48 files, 48 boards, 0 failures, and no screen without an inbound link. Each logic class ran under Node. In the viewer, 46 desktop screens rendered with no console errors and no horizontal overflow at 1440 px. The header was looked at with the page narrowed to 1024 and 390 px, on To Obtain, Series, Home, MainB and Search help. The viewer would not open Play at a narrower window, so those two widths were made by narrowing the page body.
 
 # Third pass
 
-Date: 9 December 2026. Script: `/home/claude/tools/p3.py`. New markup uses the custom properties of the screen it is in, and no hex colour was added.
+Date: 9 December 2026. Script: `tools/p3.py`. New markup uses the custom properties of the screen it is in, and no hex colour was added.
 
 1. **Search help.** The three bracketed unknowns are replaced by what the current app does. "Numbers, ranges and comparisons" has `year:1925`, `year:1920..1930`, `year:1890..`, `year:..1910` and `year:>1960`. "Records linked to a record" explains `near:399/2`, `refs:399` and `like:399`. The `has:` and `missing:` examples are `has:isbn` and `missing:year`. The minus sign is explained with `-format:paperback`. The row for `medium:` is gone, and `held:` is described as the same choice as Held as. `medium:` was in no other screen as a search field. The `#medium` column on the import preview is a calibre column and stays.
 2. **Your settings.** The link "See search results in the dark theme" is removed. SearchDark is still linked from MainDark and WorkDark. `verify.py` now lists comparison boards (page "look", title starting "Example:") apart from screens that lack an inbound link, so MainP2 and MainP3 are reported as intended.
@@ -189,7 +189,7 @@ Verification: `verify.py`, 52 files, 52 boards, 0 failures, no screen without an
 
 Date: 9 December 2026, after Nik's answers to the checklist. The design of each row is in `DESIGN-P4.md`. The state before the pass is in `p6-start/`.
 
-The pass is made by `/home/claude/tools/p6/` (`run.py`: `a_sidebar`, `n_lookup`, `n_static`, `n_lists`, `n_work`, `e_edits`, `z_canvas`). `tools/v2/build.py` calls it after `p3.py`, so the build chain gives the whole project. New markup has custom properties and no hex colour. 16 screens were added, so there are 68.
+The pass is made by `tools/p6/` (`run.py`: `a_sidebar`, `n_lookup`, `n_static`, `n_lists`, `n_work`, `e_edits`, `z_canvas`). `tools/v2/build.py` calls it after `p3.py`, so the build chain gives the whole project. New markup has custom properties and no hex colour. 16 screens were added, so there are 68.
 
 | Row | New screens | Changed screens |
 |---|---|---|
@@ -216,7 +216,7 @@ Checks: `verify.py` 68 files, 68 boards, 0 failures. In the viewer, 63 screens r
 
 # Fix pass on the fourth pass
 
-Date: 9 December 2026. Inputs: `REVIEW-p6.md`, `LANGUAGE-REVIEW-p6.md`, Nik's answers in `checklist-answers.md`, and the visual designer's note on wide tables. The state before the pass is in `p8-start/`. The scripts as they were are in `/home/claude/tools/p6-before-p8/`.
+Date: 9 December 2026. Inputs: the independent review, the language review, Nik's answers in `checklist-answers.md`, and the visual designer's note on wide tables. The state before the pass is in `p8-start/`. The scripts as they were are in `tools/p6-before-p8/`.
 
 The changes are in the p6 scripts, with one new step, `f_fixes.py`, between `e_edits.py` and `z_canvas.py`. `tools/v2/polish.py` runs after them as before. `python3 tools/v2/build.py` builds 69 screens.
 

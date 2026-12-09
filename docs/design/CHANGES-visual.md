@@ -166,7 +166,7 @@ The dark palette is the "Dark" column in section 4. SearchDark was rebuilt, and 
 ## 7. What changed
 
 - **All 43 default screens**: the direction in section 3, by `modernise()`.
-- **Header at 390 px**: 147 px high (99 px on Search results), from 268. The navigation is one row that scrolls sideways, the words "Administration" and "Nik" are hidden from sight below 640 px (they stay in the accessible name), and the search field has its own row. Direction B: 160 px.
+- **Header at 390 px**: 147 px high (99 px on Search results), from 268. The navigation is one row that scrolls sideways, the word "Administration" and the account name are hidden from sight below 640 px (they stay in the accessible name), and the search field has its own row. Direction B: 160 px.
 - **Ebook and audiobook edition pages**: the facts table and the copy row stand beside the cover, so no area is empty. The boards are 160 and 40 px shorter.
 - **Phone screens**: light header with a hairline, and a bordered search field.
 - **Sign in**: light ground in place of the dark page.
@@ -207,7 +207,7 @@ Made by `tools/v2/refine.py`, the narrow-window rules in `theme.py`, and `build.
 
 ## 11. Fifth pass: side bar menu (decision D21)
 
-Made by `tools/v2/sidebar.py` and `theme.py`. The UX designer's third pass (`/home/claude/tools/p3.py`) runs at the end of the build, so its texts are kept.
+Made by `tools/v2/sidebar.py` and `theme.py`. The UX designer's third pass (`tools/p3.py`) runs at the end of the build, so its texts are kept.
 
 - **Top bar**: 64 px, sticky. Mark and name, search, Administration, account.
 - **Side bar**: 240 px, sticky under the top bar, on the 45 default screens with the main menu (all palettes and themes, MainR1 and the examples). The eight items have icons. The current item has a tinted ground, a 3 px accent bar, weight 600 and `aria-current`. The mark and name are in the top bar, and the side bar has the menu alone.

@@ -40,7 +40,7 @@ Work goes one work package at a time, in the order of the plan. Before a work pa
 
 1. Work test first. Every acceptance criterion has a named test, and the test was seen to fail before the code was written.
 2. Nothing is written to calibre, to Emby or to the audio files before release 2. In release 1 the connectors read.
-3. The real libraries are never used for experiments. The test copies are in `G:\Library-test`. Tests in the pipeline run on recorded responses and made-up data.
+3. The real libraries are never used for experiments. The test copies are in the test folder named in the local settings. Tests in the pipeline run on recorded responses and made-up data.
 4. `library.db`, the database of the current app, is never overwritten. The migration runs on a working copy made from a backup.
 5. Audio tags are written by one tag writer under one lock, with a backup before the write, safe replacement and read-back. No other code writes tags.
 6. A change is written to its source first and read back. The mirrors are updated after that, through the outbox.
