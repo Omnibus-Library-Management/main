@@ -32,3 +32,17 @@ Given on 9 December 2026. The rows and the recommendations are in the plan, unde
 | 38 | Accepted | The undo is complete, and no manual step is needed after it is started |
 | 39 | Accepted | |
 | 40, 41 | Accepted | |
+
+## Answers to the review questions, 9 December 2026
+
+| Subject | Answer |
+| --- | --- |
+| Row 8, who sees the Searches screen | The owner and the library administrator roles |
+| Row 16, a new name from calibre or Emby that matches nothing | The Library makes the entry and marks it as made by sync. When a near match exists, the name goes to Review |
+| Row 23, after a classified item is accepted | The Library does the full accession: tagging and the move to Tagged for an audiobook, the add to calibre for an ebook. These are writes outside The Library, so they start in release 2 |
+| Rows 15 and 17, order of work | The first subject list, mapped to Emby's ontology, is made before the migration |
+| Rows 18 and 19, source and version | The version is in the audit trail. An inline history line names the source and has no version |
+| Row 15, the piles "To catalogue" and "To shelve" | Shared task queues, visible to the library management and administrator roles and to no other account |
+| Row 38, undo after a later change | The later value is kept and listed. The undo is a new batch of reverse changes through the outbox |
+| Row 12, what is contentious | The list in the design of row 12 is agreed |
+| Row 21, what an entry of the accession register is | Open: Nik asked for an explanation |
