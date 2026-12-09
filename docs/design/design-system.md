@@ -1,12 +1,12 @@
 # The Library: design system for the build
 
-Tokens: `repo/design/tokens.css` and `repo/design/tokens.json`, generated from `tools/v2/palettes.py`. Use the custom properties, never a hex value.
+Tokens: `repo/design/tokens.css` and `tokens.json`. Use the custom properties, never a hex value.
 
 ## Palette and theme
 
 A person chooses a palette (Iris, Jade, Ember) and a theme (Light, Dark, The same as this device) in Your settings, under Appearance. Iris and Light are the default. The choice is per person and applies at once.
 
-Put it on the root element: `<html data-palette="iris" data-theme="light">`. With `data-theme="device"` the dark values apply when the device asks for a dark scheme. Each rule also sets `color-scheme`. The palette control is a radio group, and each choice has a swatch and the palette's name in text.
+Put it on the root element: `<html data-palette="iris" data-theme="light">`. With `data-theme="device"` the dark values apply when the device asks for a dark scheme. Each palette choice has a swatch and its name in text.
 
 | Token | Iris light | Iris dark | Jade light | Jade dark | Ember light | Ember dark |
 |---|---|---|---|---|---|---|
@@ -32,13 +32,11 @@ Put it on the root element: `<html data-palette="iris" data-theme="light">`. Wit
 | `--cover` | #1D2939 | #2A3444 | #27272A | #2E3036 | #22272E | #2D3138 |
 | `--value` | #93370D | #F2B45A | #93370D | #F2B45A | #7A4A00 | #F2B45A |
 
-The same in all six: `--format-printed` is the ink; boards #E5A823; paper is a pale grey; spine text is white on leather and cloth and dark on boards and paper. Status colours are one light and one dark set: success (`--success-ground`, `-border`, `-text`), warning (with `-highlight`), error, and waiting (`--badge`, `--on-badge`). A format or binding is named in text wherever its colour is used.
-
-All 45 pairs that must pass contrast were computed for each combination, with no failures.
+The same in all six: `--format-printed` is the ink; boards #E5A823; paper is a pale grey; spine text is white on leather and cloth and dark on boards and paper. Status colours are one light and one dark set: success, warning, error (each `-ground`, `-border`, `-text`) and waiting (`--badge`). A format or binding is named in text wherever its colour is used.
 
 ## Type
 
-`--font-sans`: Inter, then Segoe UI Variable Text, Segoe UI, system-ui, -apple-system, Roboto, Helvetica Neue, Arial. Ship the Inter files (400, 500, 600, 700) with the application, because it runs on the home network.
+`--font-sans`: Inter, then Segoe UI Variable Text, Segoe UI, system-ui, -apple-system, Roboto, Helvetica Neue, Arial. Ship the Inter files (400 to 700) with the application.
 
 | Use | Size | Weight | Notes |
 |---|---|---|---|
@@ -50,7 +48,7 @@ All 45 pairs that must pass contrast were computed for each combination, with no
 | Eyebrow | 13 | 600 | capitals, tracking 0.06em |
 | Spine and source labels | 11 | 500 | |
 
-Running text is at most 68ch wide.
+Running text: 68ch at most.
 
 ## Spacing, radii, elevation
 
@@ -62,21 +60,20 @@ Elevation: `--shadow-card` on cards, `--shadow-float` on things that float, `--s
 
 ## Components
 
-- **Header.** `--header` ground, hairline below. Row 1: mark, name, search field (radius 12, Search button inside), Administration, account. Row 2: navigation tabs; the current tab is ink at 600 with a 2 px accent line. Below 640 px the search field has its own row and the tabs scroll sideways.
-- **Cards and tables.** Surface, radius 12, card shadow. Table head on the band, 13 px 600. One row header per row at normal weight.
+- **Top bar.** `--header` ground, hairline below, 64 px high, sticky at the top (`--topbar-height`). Mark and name at the left over the side bar, then the search field (radius 12, Search button inside), Administration and the account.
+- **Side bar.** A `nav` labelled "Main", 240 px wide (`--sidebar-width`), sticky under the top bar, scrolling on its own when the window is low. The eight main items, each 40 px high with an icon. Current item: accent tint, a 3 px accent bar at the left, weight 600 and `aria-current`. The Review count is at the right edge. Sub-menus stay under the page title; the side bar marks their parent.
+- **Below 900 px.** The side bar is a drawer (`--drawer-width`) opened by a Menu button at the left of the top bar (`aria-expanded`, `aria-controls`). The top bar is 56 px. Below 640 px the name is hidden and Search is an icon.
+- **Focus.** Order: skip link, top bar, side bar, content. `scroll-padding-top` is the bar height plus 16 px.
+- **Cards and tables.** Surface, radius 12, card shadow. Table head on the band, 13 px 600. One row header per row. Below 720 px a table scrolls in its own box, with an edge shadow.
 - **Chips.** Pill, 13 px, button border, never wrapped. Selected: `--selected` ground, `--on-selected` text.
 - **Buttons.** Primary: accent ground, on-accent text at 600, radius 8, padding 8 by 16. Secondary: surface, button border, ink. Quiet: an underlined link. Destructive: error border and text.
 - **Fields.** Surface, field border, radius 8, padding 8 by 12. Tick boxes are native, 18 px in a label and 24 px alone.
 - **Text links.** A link or quiet button that stands alone has `padding: 4px 0; margin: -4px 0`, for a 24 px target at the same line height.
 - **Status messages.** Saved: success colours with Undo as a secondary button. Note: band. Warning and error: their own ground and border; error text 600.
-- **Covers.** Placeholder: `--cover` ground, `--on-cover` title at 700, radius 8. Empty cover: `--sunken` panel with a drawn book. Small slips (112 by 148): a word is never broken; hyphenation first, then an ellipsis.
+- **Covers.** Placeholder: `--cover` ground, `--on-cover` title at 700, radius 8. Empty cover: `--sunken` panel with a drawn book. In small slips a word is never broken: hyphenation first, then an ellipsis.
 - **Spines.** On the `--shelf` ground, 20 px wide or more, 3 px corners, 11 px label that ends in an ellipsis inside the spine. The full text and the binding are in the accessible name and the `title`.
-- **Links that leave The Library.** A small secondary button (13 px, 600, 28 px high) with an arrow-out-of-box icon after the words, `title="Opens in Emby"` and an accessible name such as "Open in Emby (opens in Emby)". In the build it is a link.
-
-## Narrow windows
-
-Below 720 px rows wrap, side columns drop below and fact lists stack. A table scrolls in its own box, with cells 120 px wide or more and a shadow at the edge where columns are waiting. A box that scrolls sideways has `position: relative`.
+- **Links that leave The Library.** A small secondary button (13 px, 600, 28 px high) with an arrow-out-of-box icon after the words, `title="Opens in Emby"` and an accessible name such as "Open in Emby (opens in Emby)".
 
 ## Direction B
 
-An alternative layout on five screens, in Iris: navigation in a 232 px side column, white ground with no cards, ruled rows with facts in columns, 13 px capital section labels, 6 px corners, ink primary button. It is not part of the setting.
+Not chosen (decision D21). The boards are kept as a record.

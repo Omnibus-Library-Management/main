@@ -205,12 +205,27 @@ Made by `tools/v2/refine.py`, the narrow-window rules in `theme.py`, and `build.
 - **Tokens for the build**: `repo/design/tokens.css` and `repo/design/tokens.json`, written by `tools/v2/write_tokens.py`.
 - **Checks.** `palettes.py`: 45 pairs for each of the six combinations and direction B, 0 failures. Rendered text: 47 screens in six combinations (282 audits) and the five B screens, 0 failures. 52 screens render with no console errors and fit at 390 px. `verify.py`: 52 files, 52 boards, 0 failures.
 
-## 11. Left open
+## 11. Fifth pass: side bar menu (decision D21)
 
-1. **Hyphenation** depends on the browser's dictionary. Where there is none, a word longer than the slip ends in an ellipsis.
-2. **The choice does not pass between artboards** in the sketch. In the build it is stored per person.
+Made by `tools/v2/sidebar.py` and `theme.py`. The UX designer's third pass (`/home/claude/tools/p3.py`) runs at the end of the build, so its texts are kept.
+
+- **Top bar**: 64 px, sticky. Mark and name, search, Administration, account.
+- **Side bar**: 240 px, sticky under the top bar, on the 45 default screens with the main menu (all palettes and themes, MainR1 and the examples). The eight items have icons. The current item has a tinted ground, a 3 px accent bar, weight 600 and `aria-current`. The mark and name are in the top bar, and the side bar has the menu alone.
+- **Sub-menus** (Insight, Add, Administration sections) stay under the page title. The side bar marks the parent item.
+- **Below 900 px**: a drawer opened by a Menu button in the top bar. A bar of icons at the bottom was not chosen, because eight items with readable labels do not fit in 390 px. The two phone screens have the same Menu button and drawer. New text: the accessible name "Menu".
+- **Content width** at 1440 px is 1,136 px (1,216 before). The piles on Home are three in a row with slips up to 112 px wide.
+- **Accessibility**: the skip link goes to `main`; focus order is top bar, side bar, content; `scroll-padding-top` is 80 px (72 px narrow). Checked by script: after scrolling, the bars stay at 0 and 64 px, and a focused link is not under the top bar.
+- **Direction B** boards are retitled "Not chosen: direction B, ..." and are not restyled.
+- **Tokens**: `--topbar-height`, `--topbar-height-narrow`, `--sidebar-width`, `--drawer-width`, `--layout-narrow-below`, `--z-topbar`, `--z-drawer`.
+- **Checks**: 52 screens render with no console errors; contrast 0 failures on 47 screens in six combinations (282 audits) and on the B screens; 52 fit at 390 and 1024 px; `verify.py` 52 files, 52 boards, 0 failures.
+
+## 12. Left open
+
+1. **Hyphenation** depends on the browser's dictionary.
+2. **The choice of colours does not pass between artboards** in the sketch.
 3. **Tick boxes are native.**
 4. **The merge comparison on a phone** scrolls sideways.
 5. **The build should ship the Inter files.**
-6. **The swatches** in Your settings show the light accent of each palette, also in the dark theme.
-7. **The link "See search results in the dark theme"** in Your settings is still there. The theme choice on the same screen now does more.
+6. **The drawer** has no scrim, and Escape does not close it in the sketch (the type forbids global key handlers). The build needs both, and focus kept inside the open drawer.
+7. **At 390 px the search field has about 110 px for typing.** A search row of its own would add 44 px to the sticky bar.
+8. **Setup and the import preview** have the side bar and no header search, as before.
