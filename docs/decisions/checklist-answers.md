@@ -50,3 +50,4 @@ Given on 9 December 2026. The rows and the recommendations are in the plan, unde
 | Row 21, ebooks and audiobooks | They get entries. An entry has the recommended retail price by default. The price paid is blank unless the accessioner fills it in. Their lot is the date and time at which they were accessioned |
 | Row 21, who makes entries | The Library makes them for printed books, ebooks and audiobooks |
 | Row 21, existing holdings | One opening lot for each known purchase, and one lot "held before the register began" for the rest |
+| Row 8, the search log | A logged search has no name of the person who searched |
