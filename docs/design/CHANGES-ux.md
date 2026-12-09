@@ -184,3 +184,59 @@ Date: 9 December 2026. Script: `/home/claude/tools/p3.py`. New markup uses the c
 3. **Appearance text.** "Palette" is now "Colours", and "Theme" is "Light or dark", which names the choice. The scheme names Iris, Jade and Ember were invented labels that say nothing to a reader, so the options are "Indigo", "Green" and "Orange", each beside its swatch. The design system and the canvas titles keep Iris, Jade and Ember, and the canvas note gives both. "Light", "Dark" and "The same as this device" are unchanged. For the product owner: say if the three names should stay in the interface.
 
 Verification: `verify.py`, 52 files, 52 boards, 0 failures, no screen without an inbound link.
+
+# Fourth pass
+
+Date: 9 December 2026, after Nik's answers to the checklist. The design of each row is in `DESIGN-P4.md`. The state before the pass is in `p6-start/`.
+
+The pass is made by `/home/claude/tools/p6/` (`run.py`: `a_sidebar`, `n_lookup`, `n_static`, `n_lists`, `n_work`, `e_edits`, `z_canvas`). `tools/v2/build.py` calls it after `p3.py`, so the build chain gives the whole project. New markup has custom properties and no hex colour. 16 screens were added, so there are 68.
+
+| Row | New screens | Changed screens |
+|---|---|---|
+| 6 | SearchText | Search, SearchDark (Search in) |
+| 8 | | SearchLog, Insight |
+| 10 | | Work, WorkDark (The editions compared) |
+| 12 | | Review, ReviewMerged (score, signals), Search, Browse (pick, Merge into one work), Merge |
+| 13 | | Subjects, Browse |
+| 14 | Mappings | Administration menu |
+| 15 | Lists, ListOne, LabelSort | Side bar (My Lists) on all screens with the menu, Tasks, ImportPreview |
+| 16 | Lookup | EditRecord, Subjects, Copy |
+| 17 | OntologyStart | Administration menu |
+| 18, 19 | Audit, Tombstone | Work, WorkDark, Copy (History), EditRecord (reasons) |
+| 20 | | Copy, People |
+| 21 | Register, Health | Add menu, Insight menu |
+| 22 | ShelfArrange | Shelves, LibrarySettings |
+| 23 | Capture, PhoneCapture, Handover | Accession |
+| 25 | | Search, SearchDark, Browse (Covers view), Main and its three examples (slips), PhoneBook, ListOne |
+| 29 | | Graph |
+| 35 | | Insight |
+| 38 | Bulk | Search, Browse, ListOne |
+
+Checks: `verify.py` 68 files, 68 boards, 0 failures. In the viewer, 63 screens rendered with no console errors; contrast of the rendered text had 0 failures in the six combinations of palette and theme; the 63 screens fit 390 px. Each logic class ran under Node with its handlers called.
+
+# Fix pass on the fourth pass
+
+Date: 9 December 2026. Inputs: `REVIEW-p6.md`, `LANGUAGE-REVIEW-p6.md`, Nik's answers in `checklist-answers.md`, and the visual designer's note on wide tables. The state before the pass is in `p8-start/`. The scripts as they were are in `/home/claude/tools/p6-before-p8/`.
+
+The changes are in the p6 scripts, with one new step, `f_fixes.py`, between `e_edits.py` and `z_canvas.py`. `tools/v2/polish.py` runs after them as before. `python3 tools/v2/build.py` builds 69 screens.
+
+| Subject | What changed | Screens |
+|---|---|---|
+| Lookup before create | Options with no controls inside, a "Use" button under the list, Home and End, the text kept on a change of kind; a second entry with the same name after a tick and a qualifier; the rule for names from sync | Lookup |
+| | The result of the lookup beside each line that was read | Add |
+| | No entry made from a plain field | EditRecord, Bulk, OntologyStart, LabelSort, Mappings, Subjects |
+| Bundle and accession | Six steps; consistent sample; the check line by line with a first line that names the bundle; the gate for "can be accepted"; the accession with waiting, done and failed | Handover |
+| Queues and lists | To catalogue and To shelve are queues of the library team; Reading now is a list; sharing a list; lists shared with you | Capture, PhoneCapture, Main and its examples, Tasks, Lists, ListOne |
+| Accession register | One entry for one item, lots, the lot price rule, recommended retail price for all, price paid for the owner | Register |
+| Bulk change | Done, waiting, put back; a stop by the person; undo as a batch of reverse changes with later values kept | Bulk |
+| Merging | Three works or more; the route back; release 1 wording; a line on the card when a pair is contentious; the picked count in a live region of its own | Merge, Review, ReviewMerged, Search, Browse |
+| History and audit | No version in the history on a record; batch and date filters; the export rule; removing a record with a reason; the marker's breadcrumb | Work, Copy, Audit, Tombstone |
+| Who may open a page | Searches and the audit trail are for the owner and library administrators; the page for another account | SearchLog, Insight, Audit, NotAllowed (new) |
+| Shelves | A Move button beside the Move to list; a place number; boxes and stacks | ShelfArrange |
+| Text search | Four states; a button named with the chapter; level-two headings; filters by author, subject, series and language | SearchText |
+| First subject list | "Not a subject"; the term chosen from the candidates; a broader term for a new subject; made before the migration | OntologyStart |
+| Wide tables at 390 px | Read as stacked rows | Mappings, Audit, LabelSort, OntologyStart, Register |
+
+Language review: 134 findings were checked. The replacements were applied to the scripts and to the design. Where a text was rewritten for Nik's answers (the register, the hand-over, the bulk change, capture), the term list was followed in the new text. The term list was applied across this round's texts.
+
+Checks: the build runs clean; `verify.py` 69 files, 69 boards, 0 failures; 64 default screens render with no console errors; contrast 0 failures in the six combinations; the screens fit 390 and 1024 px.

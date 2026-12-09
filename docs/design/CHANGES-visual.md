@@ -219,13 +219,30 @@ Made by `tools/v2/sidebar.py` and `theme.py`. The UX designer's third pass (`/ho
 - **Tokens**: `--topbar-height`, `--topbar-height-narrow`, `--sidebar-width`, `--drawer-width`, `--layout-narrow-below`, `--z-topbar`, `--z-drawer`.
 - **Checks**: 52 screens render with no console errors; contrast 0 failures on 47 screens in six combinations (282 audits) and on the B screens; 52 fit at 390 and 1024 px; `verify.py` 52 files, 52 boards, 0 failures.
 
-## 12. Left open
+## 12. Visual pass over the UX designer's fourth pass (68 screens)
+
+Made by `tools/v2/polish.py`, which `build.py` runs after `p6/run.py`. It changes styles and layout, and no wording. Each step asserts what it expects to find, so a change in p6 is noticed at the next build.
+
+- **Stand-in covers** (Covers view on Search and Browse, My Lists, work on a phone): the ring motif is gone. A cover is a bound book: hinge at the left, title between two hairlines, author at the foot. At 56 px three lines replace the words, which were cut mid-word. The no-cover stand-in has the same shape and a dashed outline.
+- **Arrange shelves**: drag handles are 24 by 32 px grips. A drop target is shown while something is dragged over a row (an attribute on the row, not state). Shelf rows are rounded rows with a gap.
+- **Administration menu** (13 screens): two rows with a shared 200 px label column. Below 720 px the label has its own line.
+- **Insight**: a count in square brackets no longer runs over the text beside it.
+- **Picked-works bar**: accent tint with an accent bar, so that it is not read as a note.
+- **First subject list**: the table has the full width, and the explanation is under it in two columns.
+- **Board heights**: each desktop board has the height of its first state (Handover 900 from 1,260, Bulk 660 from 860). Longer states scroll in Play.
+- **Narrow windows**: a label and its control wrap; the choices of a sketch switch wrap; a breadcrumb link is 24 px wide or more.
+- **Looked at and left as they are**: the editions table on Work, the inline History on Work and Copy, the cover slips on Home, the Links steps control, the lookup list, the stepper, the side bar with My Lists.
+- **Checks**: 68 screens render with no console errors; contrast 0 failures on 63 screens in six combinations (378 audits) and on the B screens; 68 fit at 390 and 1024 px; `verify.py` 68 files, 68 boards, 0 failures.
+
+## 13. Left open
 
 1. **Hyphenation** depends on the browser's dictionary.
 2. **The choice of colours does not pass between artboards** in the sketch.
 3. **Tick boxes are native.**
 4. **The merge comparison on a phone** scrolls sideways.
 5. **The build should ship the Inter files.**
-6. **The drawer** has no scrim, and Escape does not close it in the sketch (the type forbids global key handlers). The build needs both, and focus kept inside the open drawer.
-7. **At 390 px the search field has about 110 px for typing.** A search row of its own would add 44 px to the sticky bar.
-8. **Setup and the import preview** have the side bar and no header search, as before.
+6. **The drawer** has no scrim, and Escape does not close it in the sketch.
+7. **At 390 px the search field has about 110 px for typing.**
+8. **Wide tables at 390 px** (Mappings, Audit trail, Labels, First subject list) scroll in their box. A stacked row layout for the widest ones would read better.
+9. **The drop target** was tested with a synthetic event, not with a real drag.
+10. **Stand-in covers have two tones** (cloth and leather binding tokens). Real covers replace them.

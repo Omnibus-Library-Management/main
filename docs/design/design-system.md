@@ -48,7 +48,6 @@ The same in all six: `--format-printed` is the ink; boards #E5A823; paper is a p
 | Eyebrow | 13 | 600 | capitals, tracking 0.06em |
 | Spine and source labels | 11 | 500 | |
 
-Running text: 68ch at most.
 
 ## Spacing, radii, elevation
 
@@ -63,16 +62,28 @@ Elevation: `--shadow-card` on cards, `--shadow-float` on things that float, `--s
 - **Top bar.** `--header` ground, hairline below, 64 px high, sticky at the top (`--topbar-height`). Mark and name at the left over the side bar, then the search field (radius 12, Search button inside), Administration and the account.
 - **Side bar.** A `nav` labelled "Main", 240 px wide (`--sidebar-width`), sticky under the top bar, scrolling on its own when the window is low. The eight main items, each 40 px high with an icon. Current item: accent tint, a 3 px accent bar at the left, weight 600 and `aria-current`. The Review count is at the right edge. Sub-menus stay under the page title; the side bar marks their parent.
 - **Below 900 px.** The side bar is a drawer (`--drawer-width`) opened by a Menu button at the left of the top bar (`aria-expanded`, `aria-controls`). The top bar is 56 px. Below 640 px the name is hidden and Search is an icon.
-- **Focus.** Order: skip link, top bar, side bar, content. `scroll-padding-top` is the bar height plus 16 px.
+- **Focus.** Order: skip link, top bar, side bar, content.
 - **Cards and tables.** Surface, radius 12, card shadow. Table head on the band, 13 px 600. One row header per row. Below 720 px a table scrolls in its own box, with an edge shadow.
 - **Chips.** Pill, 13 px, button border, never wrapped. Selected: `--selected` ground, `--on-selected` text.
 - **Buttons.** Primary: accent ground, on-accent text at 600, radius 8, padding 8 by 16. Secondary: surface, button border, ink. Quiet: an underlined link. Destructive: error border and text.
 - **Fields.** Surface, field border, radius 8, padding 8 by 12. Tick boxes are native, 18 px in a label and 24 px alone.
 - **Text links.** A link or quiet button that stands alone has `padding: 4px 0; margin: -4px 0`, for a 24 px target at the same line height.
-- **Status messages.** Saved: success colours with Undo as a secondary button. Note: band. Warning and error: their own ground and border; error text 600.
-- **Covers.** Placeholder: `--cover` ground, `--on-cover` title at 700, radius 8. Empty cover: `--sunken` panel with a drawn book. In small slips a word is never broken: hyphenation first, then an ellipsis.
+- **Status messages.** Saved: success colours with Undo. Note: band. Warning and error: their own ground and border.
+- **Covers.** Large placeholder: `--cover` ground, `--on-cover` title at 700, radius 8. A word is never broken: hyphenation first, then an ellipsis.
 - **Spines.** On the `--shelf` ground, 20 px wide or more, 3 px corners, 11 px label that ends in an ellipsis inside the spine. The full text and the binding are in the accessible name and the `title`.
-- **Links that leave The Library.** A small secondary button (13 px, 600, 28 px high) with an arrow-out-of-box icon after the words, `title="Opens in Emby"` and an accessible name such as "Open in Emby (opens in Emby)".
+- **Links that leave The Library.** A small secondary button with an arrow-out-of-box icon, a `title` and an accessible name that says where it opens.
+
+## Components added on 9 December
+
+- **Cover slip with image** (Home): the slip filled with the cover, title over a short rule, author at the foot. Without an image the slip is white with the binding colour at its left edge.
+- **Stand-in cover**: a binding token, corners 3 and 6 px, a hinge at the left, the title between two hairlines, the author at the foot. At 56 px wide three lines replace the words, which stay in the accessible name. No cover: `--sunken` with a dashed outline.
+- **Lookup list**: a card for each entry found: name at 600, the reason it matched at 13 px, "Use this entry" as a small secondary button.
+- **History list**: ruled rows with no card: date at 13 px, the event, then who and where at 13 px.
+- **State stepper**: numbered pills in an ordered list; the current step is a selected pill with `aria-current`.
+- **Picked-items bar**: a status region on the accent tint with a 3 px accent bar: count at 600, then small secondary buttons.
+- **Drag handle and drop target**: a 24 by 32 px grip. A row under a dragged item has the accent tint and a 2 px accent line at its top. Buttons and a Move to list do the same without dragging.
+- **Problem-kind row** (Insight): count at 21 px in a column of 64 px or more, the kind as a link at 600, a line at 13 px, the action at the right.
+- **Administration menu**: two rows, each a 200 px label and its links.
 
 ## Direction B
 
