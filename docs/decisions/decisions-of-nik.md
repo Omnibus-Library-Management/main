@@ -14,5 +14,6 @@
 | 9 December 2026 | To Obtain is a top-level item of the navigation |
 | 9 December 2026 | The prototype trial is done by Nik alone |
 | 9 December 2026 | The roles and groups in calibre and Emby are reviewed before anyone other than Nik is given access |
+| 9 December 2026 | D18: a printed book has three years, each in its own field: the year the work was first published, the year the edition was first published, and the year the copy was published (its printing). The single year of the current catalogue is divided between them at the migration |
 
-Open on 9 December 2026: D18 (what `book.year` holds), D21 (direction: default or B), D22 (online libraries), the 41 rows of the design-practice checklist.
+Open on 9 December 2026: D21 (direction: default or B), D22 (online libraries), the 41 rows of the design-practice checklist.
