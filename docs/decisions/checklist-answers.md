@@ -51,3 +51,7 @@ Given on 9 December 2026. The rows and the recommendations are in the plan, unde
 | Row 21, who makes entries | The Library makes them for printed books, ebooks and audiobooks |
 | Row 21, existing holdings | One opening lot for each known purchase, and one lot "held before the register began" for the rest |
 | Row 8, the search log | A logged search has no name of the person who searched |
+| The accession register | Librarians can open it. The price paid and lot prices stay visible to the owner alone |
+| A renamed audiobook folder | It is recognised by its MusicBrainz id or its audio fingerprint, and it is not marked as gone |
+| What cannot be undone | The first import, an accession run and some fields cannot be undone. The page says so before the person starts |
+| An empty fact at the first import | It gets no reason |
